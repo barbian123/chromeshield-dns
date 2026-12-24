@@ -552,7 +552,7 @@ pub extern "system" fn Java_com_chromeshield_dns_NativeDnsFilter_nativeSetWhitel
             if !domain.is_empty() {
                 new_list.insert(domain);
             }
-        }
+        };
     }
 
     let mut guard = match state().write() {
@@ -604,7 +604,7 @@ pub extern "system" fn Java_com_chromeshield_dns_NativeDnsFilter_nativeResetBloc
 
 #[no_mangle]
 pub extern "system" fn Java_com_chromeshield_dns_NativeDnsFilter_nativeInspectDnsPacket<'local>(
-    mut env: JNIEnv<'local>,
+    env: JNIEnv<'local>,
     _class: JClass<'local>,
     packet: JByteArray<'local>,
     length: jint,
